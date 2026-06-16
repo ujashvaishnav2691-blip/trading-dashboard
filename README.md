@@ -62,14 +62,6 @@ python app.py
 # Open http://localhost:5000
 ```
 
-## 🌐 Deploy Free on Render
-
-1. Push repo to GitHub
-2. Go to [render.com](https://render.com) → Sign up with GitHub
-3. New → Web Service → Connect your repo
-4. Render auto-reads `render.yaml`
-5. Click **Deploy** — live in 2-3 minutes
-
 ## 📊 API Endpoints
 
 | Endpoint | Description |
