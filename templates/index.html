@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>PulseTrade — Live Markets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="logo">
+    <div class="logo-mark">PT</div>
+    <span class="logo-text">PulseTrade</span>
+  </div>
+  <div class="search-wrap">
+    <input type="text" id="search-input" class="search-box" placeholder="Search stocks, crypto, forex..." autocomplete="off"/>
+    <div class="search-results" id="search-results"></div>
+  </div>
+  <nav>
+    <button class="nav-item active" data-page="markets">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Markets
+    </button>
+    <button class="nav-item" data-page="stocks">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+      Stocks
+    </button>
+    <button class="nav-item" data-page="crypto">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a3 3 0 0 1 5 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+      Crypto
+    </button>
+    <button class="nav-item" data-page="forex">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      Forex / FX
+    </button>
+    <button class="nav-item" data-page="watchlist">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      Watchlist
+    </button>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="live-badge"><div class="pulse-dot"></div>LIVE</div>
+    <div class="time-display" id="clock">--:--:--</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main" id="main-content">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="ticker-wrap">
+      <div class="ticker-inner" id="ticker-inner">Loading market data...</div>
+    </div>
+    <div class="topbar-actions">
+      <div class="view-toggle">
+        <button class="vbtn active" id="grid-btn" onclick="setView('grid')" title="Grid view">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </button>
+        <button class="vbtn" id="list-btn" onclick="setView('list')" title="List view">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGES -->
+  <div class="page active" id="page-markets">
+    <div class="page-header">
+      <h1>Market Overview</h1>
+      <p>Real-time data · Auto-refresh every 15s</p>
+    </div>
+    <div class="stat-row">
+      <div class="stat-card"><div class="stat-label">S&P 500</div><div class="stat-val" id="sp500">5,248.49</div><div class="stat-chg up">+0.82%</div></div>
+      <div class="stat-card"><div class="stat-label">NASDAQ</div><div class="stat-val" id="nasdaq">16,742.39</div><div class="stat-chg up">+1.14%</div></div>
+      <div class="stat-card"><div class="stat-label">DOW JONES</div><div class="stat-val" id="dow">39,127.14</div><div class="stat-chg down">-0.21%</div></div>
+      <div class="stat-card"><div class="stat-label">BTC/USD</div><div class="stat-val" id="btc-stat">--</div><div class="stat-chg" id="btc-chg">--</div></div>
+      <div class="stat-card"><div class="stat-label">EUR/USD</div><div class="stat-val" id="eur-stat">--</div><div class="stat-chg" id="eur-chg">--</div></div>
+    </div>
+    <div class="section-title">Top Movers</div>
+    <div class="asset-container" id="markets-grid"></div>
+  </div>
+
+  <div class="page" id="page-stocks">
+    <div class="page-header">
+      <h1>Stocks</h1>
+      <div class="filter-bar">
+        <button class="fbtn active" onclick="filterStocks('all',this)">All</button>
+        <button class="fbtn" onclick="filterStocks('up',this)">↑ Gainers</button>
+        <button class="fbtn" onclick="filterStocks('down',this)">↓ Losers</button>
+      </div>
+    </div>
+    <div class="asset-container" id="stocks-grid"></div>
+  </div>
+
+  <div class="page" id="page-crypto">
+    <div class="page-header">
+      <h1>Crypto</h1>
+      <div class="filter-bar">
+        <button class="fbtn active" onclick="filterCrypto('all',this)">All</button>
+        <button class="fbtn" onclick="filterCrypto('up',this)">↑ Gainers</button>
+        <button class="fbtn" onclick="filterCrypto('down',this)">↓ Losers</button>
+      </div>
+    </div>
+    <div class="asset-container" id="crypto-grid"></div>
+  </div>
+
+  <div class="page" id="page-forex">
+    <div class="page-header"><h1>Forex / FX</h1></div>
+    <div class="asset-container" id="forex-grid"></div>
+  </div>
+
+  <div class="page" id="page-watchlist">
+    <div class="page-header"><h1>My Watchlist</h1></div>
+    <div id="watchlist-empty" class="empty-state">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <p>Click ★ on any asset to add it here</p>
+    </div>
+    <div class="asset-container" id="watchlist-grid"></div>
+  </div>
+</main>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+  <div class="modal" id="detail-modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title-wrap">
+        <div class="modal-avatar" id="modal-avatar"></div>
+        <div>
+          <h2 id="modal-name">--</h2>
+          <span class="modal-sym" id="modal-sym">--</span>
+          <span class="modal-type-badge" id="modal-type">--</span>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="modal-stats">
+      <div class="mstat"><div class="mstat-l">Price</div><div class="mstat-v" id="m-price">--</div></div>
+      <div class="mstat"><div class="mstat-l">24h Change</div><div class="mstat-v" id="m-change">--</div></div>
+      <div class="mstat"><div class="mstat-l">24h High</div><div class="mstat-v" id="m-high">--</div></div>
+      <div class="mstat"><div class="mstat-l">24h Low</div><div class="mstat-v" id="m-low">--</div></div>
+      <div class="mstat"><div class="mstat-l">Volume</div><div class="mstat-v" id="m-vol">--</div></div>
+      <div class="mstat"><div class="mstat-l">Market Cap</div><div class="mstat-v" id="m-cap">--</div></div>
+    </div>
+
+    <div class="chart-controls">
+      <div class="period-btns">
+        <button class="pbtn" onclick="setPeriod('30M')">30M</button>
+        <button class="pbtn" onclick="setPeriod('5H')">5H</button>
+        <button class="pbtn" onclick="setPeriod('10H')">10H</button>
+        <button class="pbtn active" onclick="setPeriod('1D')">1D</button>
+        <button class="pbtn" onclick="setPeriod('1W')">1W</button>
+        <button class="pbtn" onclick="setPeriod('1M')">1M</button>
+        <button class="pbtn" onclick="setPeriod('3M')">3M</button>
+        <button class="pbtn" onclick="setPeriod('1Y')">1Y</button>
+        <button class="pbtn" onclick="setPeriod('5Y')">5Y</button>
+      </div>
+      <div class="chart-type-btns">
+        <button class="cbtn active" onclick="setChartType('line')">Line</button>
+        <button class="cbtn" onclick="setChartType('area')">Area</button>
+        <button class="cbtn" onclick="setChartType('bar')">Bar</button>
+        <button class="cbtn" onclick="setChartType('candle')">Candle</button>
+      </div>
+    </div>
+
+    <div class="modal-chart-wrap">
+      <canvas id="detail-chart" role="img" aria-label="Price history chart"></canvas>
+    </div>
+
+    <div class="modal-diff-row" id="modal-diff-row"></div>
+  </div>
+</div>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>
